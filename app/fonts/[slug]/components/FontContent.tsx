@@ -183,7 +183,7 @@ export default function FontContent({
           Trials
         </BuyButton>
         <a
-          href="/specimen/LNT-Natalia-Mono-specimen.pdf"
+          href={font.story?.content?.pdf_specimen_url}
           target="_blank"
           className="rounded-xl border-2 border-black bg-[#F59797] px-4 py-1 font-bold md:text-lg"
         >

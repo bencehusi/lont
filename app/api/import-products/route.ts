@@ -81,9 +81,22 @@ export async function POST(req: NextRequest) {
       );
     }
     const body = await req.json().catch(() => ({}));
-    // If your file name is different, pass it in the JSON body: { "filename": "myfile.csv" }
-    const filename: string =
-      body.filename ?? "LoNT Pricing Sheet - Pricing Sheet.csv";
+    /**
+     * Specify the CSV filename in the request body.
+     * Examples:
+     * - { "filename": "LoNT Pricing Sheet - Pricing Sheet.csv" }
+     * - { "filename": "LoNT Pricing Sheet - Takje Pricing Sheet.csv" }
+     * - { "filename": "LoNT Pricing Sheet - Takje Pricing Sheet.csv", "dryRun": true }
+     */
+    const filename: string | undefined = body.filename;
+    
+    if (!filename || typeof filename !== "string") {
+      return NextResponse.json(
+        { error: "Missing required parameter: filename" },
+        { status: 400 },
+      );
+    }
+    
     const dryRun: boolean = Boolean(body.dryRun);
 
     const batchId = `import_${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}`;

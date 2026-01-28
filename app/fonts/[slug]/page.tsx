@@ -109,7 +109,15 @@ export default async function FontPage({ params }: PageProps) {
     product.prices = pricesByProductId[product.id] || [];
   }
 
-  const products = { data: allProducts };
+  // 4. Filter products by stripe_product_family if available
+  const stripeProductFamily = font.story?.content?.stripe_product_family;
+  let filteredProducts = allProducts;
 
-  return <FontContent font={font as any} products={products.data} />;
+  if (stripeProductFamily) {
+    filteredProducts = allProducts.filter(
+      (product) => product.metadata?.family === stripeProductFamily,
+    );
+  }
+
+  return <FontContent font={font as any} products={filteredProducts} />;
 }
