@@ -13,6 +13,9 @@ export function BlokImage({
   fill?: boolean;
 }) {
   const { image, caption, orientation } = blok;
+  if (!image?.filename) {
+    return null;
+  }
   const { filename, alt, title } = image;
   const { width, height } = extractImageDimensions(filename);
   const Wrapper = caption ? "figure" : Fragment;
