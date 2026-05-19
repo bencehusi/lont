@@ -35,11 +35,11 @@ export async function POST(req: NextRequest) {
       download_links: [
         {
           font_name: "Natalia Mono",
-          link: "https://libraryofnarrativetypes.com/download/natalia-mono",
+          link: "https://libraryofnarrativetypes.xyz/download/natalia-mono",
         },
         {
           font_name: "Takje",
-          link: "https://libraryofnarrativetypes.com/download/takje",
+          link: "https://libraryofnarrativetypes.xyz/download/takje",
         },
       ],
     });

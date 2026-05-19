@@ -188,15 +188,15 @@ OrderConfirmationEmail.PreviewProps = {
   order_number: "pi_3Q3x1cAsRZjwPvPZ1xH5y8Fx",
   purchase_date: "October 5, 2023",
   header_image_url:
-    "https://libraryofnarrativetypes.com/email/header.jpg",
+    "https://libraryofnarrativetypes.xyz/email/header.jpg",
   download_links: [
     {
       font_name: "Natalia Mono",
-      link: "https://libraryofnarrativetypes.com/download/natalia-mono",
+      link: "https://libraryofnarrativetypes.xyz/download/natalia-mono",
     },
     {
       font_name: "Takje",
-      link: "https://libraryofnarrativetypes.com/download/takje",
+      link: "https://libraryofnarrativetypes.xyz/download/takje",
     },
   ],
 } satisfies OrderConfirmationEmailProps;

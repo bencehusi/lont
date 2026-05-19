@@ -11,7 +11,7 @@ const SUBJECT = "Your Fonts are Ready to Download | Library of Narrative Types";
  * so this must be a fully-qualified URL.
  */
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://libraryofnarrativetypes.com";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://libraryofnarrativetypes.xyz";
 
 export async function SendOrderConfirmation({
   session_id,
