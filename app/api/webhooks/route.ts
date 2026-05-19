@@ -1,7 +1,7 @@
 import Stripe from "stripe";
 import { NextRequest, NextResponse } from "next/server";
 
-import { SendOrderConfirmation } from "@/lib/sendgrid";
+import { SendOrderConfirmation } from "@/lib/resend";
 
 /* Define a custom type that extends LineItem */
 type LineItemWithProduct = Stripe.LineItem & { product?: Stripe.Product };
