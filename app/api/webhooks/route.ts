@@ -88,13 +88,29 @@ export async function POST(req: NextRequest) {
     const email = session.customer_details?.email;
     const customer_name = session.customer_details?.name;
     const order_number = session.payment_intent || session.id;
-    const purchase_date = new Date(session.created * 1000).toLocaleDateString();
+    const purchase_date = new Date(session.created * 1000).toLocaleDateString(
+      "en-GB",
+      { day: "numeric", month: "long", year: "numeric" },
+    );
     const purchased_products = lineItems.data.map((item) => item.description);
-    /* Download link are in metadata metadata: { downloadUrl: 'https://lont.vercel.app/' }, */
-    const download_links = lineItems.data.map((item: LineItemWithProduct) => ({
-      font_name: item.description,
-      link: item.product?.metadata?.downloadUrl,
-    }));
+    /**
+     * Stripe product metadata.downloadUrl historically stored a full URL but
+     * is currently set to a filename (e.g. "lnt-natalia-mono-trial.zip").
+     * Files are served from `/downloads/<filename>` on the site. We accept
+     * both formats here and always produce an absolute URL for the email.
+     */
+    const siteUrl =
+      process.env.NEXT_PUBLIC_SITE_URL ?? "https://libraryofnarrativetypes.xyz";
+    const download_links = lineItems.data.map((item: LineItemWithProduct) => {
+      const raw = item.product?.metadata?.downloadUrl ?? "";
+      const link = /^https?:\/\//i.test(raw)
+        ? raw
+        : `${siteUrl}/downloads/${raw.replace(/^\/+/, "")}`;
+      return {
+        font_name: item.description,
+        link,
+      };
+    });
     try {
       await SendOrderConfirmation({
         session_id: session_id as string,
