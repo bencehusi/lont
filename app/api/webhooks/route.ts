@@ -88,7 +88,10 @@ export async function POST(req: NextRequest) {
     const email = session.customer_details?.email;
     const customer_name = session.customer_details?.name;
     const order_number = session.payment_intent || session.id;
-    const purchase_date = new Date(session.created * 1000).toLocaleDateString();
+    const purchase_date = new Date(session.created * 1000).toLocaleDateString(
+      "en-GB",
+      { day: "numeric", month: "long", year: "numeric" },
+    );
     const purchased_products = lineItems.data.map((item) => item.description);
     /**
      * Stripe product metadata.downloadUrl historically stored a full URL but
